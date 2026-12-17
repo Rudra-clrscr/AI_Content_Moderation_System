@@ -5,7 +5,8 @@ Written for: whoever provisions and operates the BONC moderation server.
 > **Operating the live staging server?** Read [STAGING_SERVER.md](STAGING_SERVER.md) instead.
 > It was deployed under different names (`/opt/moderation`, `moderation-api`, port 8005), so
 > the paths and commands below do not apply to it as written, and `install.sh` must not be
-> re-run there.
+> re-run there. **Production** is a second copy on the same machine; its runbook is
+> [PROD_SERVER.md](PROD_SERVER.md).
 
 This service runs **two models**, and they arrive by **different routes**. That asymmetry is
 the whole reason this document exists.

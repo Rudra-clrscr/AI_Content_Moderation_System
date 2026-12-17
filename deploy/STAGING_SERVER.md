@@ -7,6 +7,10 @@ hand over the moderation service.
 not production: the platform's .NET backend and the team test against it. Production should
 get its own host name and its own tokens.
 
+> **Production** runs on the same machine as a separate copy: `/opt/moderation-prod`, unit
+> `moderation-prod-api`, port 8006, `https://boncaiprodapi.boncnetwork.com`. Its runbook is
+> [PROD_SERVER.md](PROD_SERVER.md). The commands on this page act on **staging** only.
+
 It was deployed by hand from this repository, under different names from the ones
 [README.md](README.md), `install.sh` and `bonc-api.service` use. **Everything on this page
 describes the real server; where the two disagree, this page is right.**
@@ -17,7 +21,7 @@ describes the real server; where the two disagree, this page is right.**
 
 | What | Where |
 |---|---|
-| Host | Contabo VPS `vmi3527693`, 169.58.222.81, Ubuntu 24.04, 4 vCPU, 7.8 GB RAM, **no swap**. Shared with other teams' services. |
+| Host | Contabo VPS `vmi3798389`, 77.216.146.113, Ubuntu 24.04, 8 cores, 23 GB, shared with other teams' services and with production. (Moved here on 2026-11-29 from `vmi3527693`, 169.58.222.81, which is kept as a fallback.) |
 | Code | `/opt/moderation` (a git checkout), owned by user **`moderation`** |
 | Python | `/opt/moderation/.venv` |
 | Settings and secrets | `/opt/moderation/flask_api/.env`, `chmod 600`, owner `moderation` |
