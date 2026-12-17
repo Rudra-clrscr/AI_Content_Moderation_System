@@ -77,12 +77,14 @@ servers:
     description: This instance - whatever host and port you opened this page on.
   - url: http://localhost:8000
     description: Local development, for reading this document outside the service.
-  - url: https://moderation.internal.boncnetwork.com
-    description: |
-      The AI/ML host. This service runs on its own machine, beside the models rather than
-      beside the caller, and the main .NET server reaches it over the network — so the
-      bearer token and the network boundary in front of it are both load-bearing. Replace
-      this URL with the real host.
+  # The two deployed instances, named so a reader knows which address is which. "Try it out"
+  # against either one works only from that host's own /docs page (see above): from any other
+  # origin the browser blocks the call. They are here for reading and for importing the spec
+  # into a client such as Postman.
+  - url: https://boncaiprodapi.boncnetwork.com
+    description: Production. Real member content; the main .NET backend calls this one.
+  - url: https://boncaistageapi.boncnetwork.com
+    description: Staging. For testing; the stage .NET backend and the frontend team use it.
 
 # Order matters: Swagger UI lists sections in this order, and the moderation and admin
 # endpoints are the ones that get deployed and tested. The dev pages come last.
